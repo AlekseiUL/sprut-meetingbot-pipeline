@@ -12,8 +12,8 @@ The npm lockfile is audited for production and development at `--audit-level=low
 
 Minimatch maintenance: the legacy 3.x consumers use the repository-owned
 [callable API adapter](../backend/vendor/minimatch-compat/README.md), backed by
-unmodified upstream minimatch 11.0.4. The two reviewed 10.x consumers have
-separate parent-scoped 11.0.4 overrides. This is an explicit compatibility
+unmodified upstream minimatch 11.0.8. The two reviewed 10.x consumers have
+separate parent-scoped 11.0.8 overrides. This is an explicit compatibility
 migration, not an advisory exemption. Keep `tests/minimatch-compat.cjs`, both
 npm audit gates and clean-install resolution checks when updating these chains.
 

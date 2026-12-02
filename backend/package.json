@@ -37,8 +37,8 @@
   "overrides": {
     "deepmerge": "$deepmerge",
     "minimatch@^3.0.0": "$minimatch",
-    "@typescript-eslint/typescript-estree@8.72.0": { "minimatch": "11.0.4" },
-    "nodemon@^3.1.4": { "minimatch": "11.0.4" },
+    "@typescript-eslint/typescript-estree@8.72.0": { "minimatch": "11.0.8" },
+    "nodemon@^3.1.4": { "minimatch": "11.0.8" },
     "@azure/msal-node": {
       "uuid": "11.1.1"
     }

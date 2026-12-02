@@ -6,6 +6,6 @@
   "main": "index.cjs",
   "license": "MIT",
   "files": ["index.cjs", "README.md"],
-  "dependencies": { "minimatch-engine": "npm:minimatch@11.0.4" },
+  "dependencies": { "minimatch-engine": "npm:minimatch@11.0.8" },
   "engines": { "node": ">=24 <25" }
 }
