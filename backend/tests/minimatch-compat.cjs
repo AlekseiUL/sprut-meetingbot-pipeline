@@ -26,8 +26,7 @@ const amplificationProbe = `
   const assert = require('node:assert/strict');
   const { Minimatch } = require(process.argv[1]);
   const mm = new Minimatch('a', { optimizationLevel: 2, braceExpandMax: 2 });
-  const parts = mm.firstPhasePreProcess(['a/**/../b/**/../c/**/../d/**/../e'.split('/')]);
-  assert.ok(parts.length <= 2, 'first phase must honor the expansion budget');
+  assert.throws(() => mm.firstPhasePreProcess(['a/**/../b/**/../c/**/../d/**/../e'.split('/')]), RangeError);
   let comparisons = 0;
   mm.partsMatch = () => { comparisons++; return false; };
   const rows = Array.from({ length: 1001 }, (_, i) => [String(i)]);
@@ -44,19 +43,19 @@ test('all reviewed consumers resolve the intended fixed engine or callable adapt
   }
   for (const name of ['nodemon', '@typescript-eslint/typescript-estree']) {
     const consumer = from(name);
-    assert.equal(consumer('minimatch/package.json').version, '11.0.4');
+    assert.equal(consumer('minimatch/package.json').version, '11.0.8');
     assert.equal(typeof consumer('minimatch').minimatch, 'function');
   }
   const engine = require('minimatch-engine/package.json');
   assert.equal(engine.name, 'minimatch'); // npm alias, not renamed vulnerable source.
-  assert.equal(engine.version, '11.0.4');
+  assert.equal(engine.version, '11.0.8');
   const lock = require('../package-lock.json');
   for (const [location, pkg] of Object.entries(lock.packages)) {
     if (location.endsWith('/minimatch') || location.endsWith('/minimatch-engine')) {
       if (pkg.link) assert.equal(pkg.resolved, 'vendor/minimatch-compat');
       else {
-        assert.equal(pkg.version, '11.0.4', location);
-        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.4.tgz');
+        assert.equal(pkg.version, '11.0.8', location);
+        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz');
         assert.ok(pkg.integrity.startsWith('sha512-'));
       }
     }
@@ -99,6 +98,7 @@ test('upstream fixed preprocessing has bounded amplification, even with optimiza
     assert.ifError(child.error);
     assert.equal(child.status, 0, child.stderr);
   }
+  assert.throws(() => legacy('a/b', 'a/**/../b/**/../c/**/../d/**/../e', { optimizationLevel: 2, braceExpandMax: 2 }), RangeError);
   assert.equal(legacy('src/a.ts', '**/*.{js,ts}', { optimizationLevel: 2 }), true);
   assert.equal(legacy('src/a.py', '**/*.{js,ts}', { optimizationLevel: 2 }), false);
 });
