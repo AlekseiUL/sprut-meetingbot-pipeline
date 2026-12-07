@@ -43,19 +43,19 @@ test('all reviewed consumers resolve the intended fixed engine or callable adapt
   }
   for (const name of ['nodemon', '@typescript-eslint/typescript-estree']) {
     const consumer = from(name);
-    assert.equal(consumer('minimatch/package.json').version, '11.0.8');
+    assert.equal(consumer('minimatch/package.json').version, '11.0.10');
     assert.equal(typeof consumer('minimatch').minimatch, 'function');
   }
   const engine = require('minimatch-engine/package.json');
   assert.equal(engine.name, 'minimatch'); // npm alias, not renamed vulnerable source.
-  assert.equal(engine.version, '11.0.8');
+  assert.equal(engine.version, '11.0.10');
   const lock = require('../package-lock.json');
   for (const [location, pkg] of Object.entries(lock.packages)) {
     if (location.endsWith('/minimatch') || location.endsWith('/minimatch-engine')) {
       if (pkg.link) assert.equal(pkg.resolved, 'vendor/minimatch-compat');
       else {
-        assert.equal(pkg.version, '11.0.8', location);
-        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz');
+        assert.equal(pkg.version, '11.0.10', location);
+        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz');
         assert.ok(pkg.integrity.startsWith('sha512-'));
       }
     }
