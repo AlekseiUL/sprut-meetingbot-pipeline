@@ -36,9 +36,11 @@
   },
   "overrides": {
     "deepmerge": "$deepmerge",
+    "rimraf@3.0.2": { "glob": "$glob" },
+    "glob-engine": { "minimatch": "11.0.10" },
     "minimatch@^3.0.0": "$minimatch",
-    "@typescript-eslint/typescript-estree@8.72.0": { "minimatch": "11.0.8" },
-    "nodemon@^3.1.4": { "minimatch": "11.0.8" },
+    "@typescript-eslint/typescript-estree@8.72.0": { "minimatch": "11.0.10" },
+    "nodemon@^3.1.4": { "minimatch": "11.0.10" },
     "@azure/msal-node": {
       "uuid": "11.1.1"
     }
@@ -52,6 +54,7 @@
     "axios": "^1.7.7",
     "deepmerge": "file:./vendor/deepmerge-hardened",
     "dotenv": "^16.4.5",
+    "glob": "file:./vendor/glob-compat",
     "express": "^4.19.2",
     "fs-extra": "^11.2.0",
     "minimatch": "file:./vendor/minimatch-compat",

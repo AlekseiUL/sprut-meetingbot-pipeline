@@ -2,7 +2,7 @@
 
 This repository-owned adapter replaces the minimatch 3 matching implementation;
 it does not rename or relabel the old source. All compilation and matching use
-unmodified upstream `minimatch@11.0.8`, installed through the transparent npm
+unmodified upstream `minimatch@11.0.10`, installed through the transparent npm
 alias `minimatch-engine`. The lock records the actual upstream name, tarball and
 integrity. Upstream retains its Blue Oak license in the installed package; this
 new adapter is MIT licensed under the repository license.
@@ -18,10 +18,10 @@ No audit exclusions or advisory severity changes are made.
 
 `backend/package.json` limits the adapter override to minimatch **3.x**.
 The locked consumers are ESLint 8.57.1, @eslint/eslintrc 2.1.4,
-@humanwhocodes/config-array 0.13.0 and glob 7.2.3. The latter is used by rimraf 3
-in the production user-data-dir cleanup chain and the development cache chain.
+and @humanwhocodes/config-array 0.13.0. The former glob 7 consumer has been
+replaced by the [glob bridge](../glob-compat/README.md) and its upstream engine.
 Nodemon 3.1.14 and typescript-estree 8.72.0 instead receive named-export upstream
-11.0.8 through separate parent-scoped overrides. Nothing replaces all minimatch
+11.0.10 through separate parent-scoped overrides. Nothing replaces all minimatch
 majors globally. New consumers or parent upgrades require review and tests.
 
 ## Supported surface and deliberate boundary

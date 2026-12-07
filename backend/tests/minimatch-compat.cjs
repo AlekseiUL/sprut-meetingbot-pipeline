@@ -35,7 +35,7 @@ const amplificationProbe = `
 `;
 
 test('all reviewed consumers resolve the intended fixed engine or callable adapter', () => {
-  for (const name of ['eslint', '@eslint/eslintrc', '@humanwhocodes/config-array', 'glob']) {
+  for (const name of ['eslint', '@eslint/eslintrc', '@humanwhocodes/config-array']) {
     const resolved = from(name)('minimatch');
     assert.equal(resolved, legacy, name);
     assert.equal(typeof resolved, 'function');
@@ -43,19 +43,19 @@ test('all reviewed consumers resolve the intended fixed engine or callable adapt
   }
   for (const name of ['nodemon', '@typescript-eslint/typescript-estree']) {
     const consumer = from(name);
-    assert.equal(consumer('minimatch/package.json').version, '11.0.8');
+    assert.equal(consumer('minimatch/package.json').version, '11.0.10');
     assert.equal(typeof consumer('minimatch').minimatch, 'function');
   }
   const engine = require('minimatch-engine/package.json');
   assert.equal(engine.name, 'minimatch'); // npm alias, not renamed vulnerable source.
-  assert.equal(engine.version, '11.0.8');
+  assert.equal(engine.version, '11.0.10');
   const lock = require('../package-lock.json');
   for (const [location, pkg] of Object.entries(lock.packages)) {
     if (location.endsWith('/minimatch') || location.endsWith('/minimatch-engine')) {
       if (pkg.link) assert.equal(pkg.resolved, 'vendor/minimatch-compat');
       else {
-        assert.equal(pkg.version, '11.0.8', location);
-        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.8.tgz');
+        assert.equal(pkg.version, '11.0.10', location);
+        assert.equal(pkg.resolved, 'https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz');
         assert.ok(pkg.integrity.startsWith('sha512-'));
       }
     }
@@ -103,7 +103,7 @@ test('upstream fixed preprocessing has bounded amplification, even with optimiza
   assert.equal(legacy('src/a.py', '**/*.{js,ts}', { optimizationLevel: 2 }), false);
 });
 
-test('actual glob 7 async/sync matching retains dot, brace, extglob, ignore and nonull behavior', async t => {
+test('glob adapter backed by upstream 14 async/sync matching retains dot, brace, extglob, ignore and nonull behavior', async t => {
   const root = fixture(t);
   for (const name of ['src/a.ts', 'src/b.js', 'src/nested/c.ts', 'src/.hidden.ts', 'other/keep.txt']) write(root, name);
   const glob = require('glob');
