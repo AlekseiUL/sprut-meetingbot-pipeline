@@ -35,7 +35,7 @@ const amplificationProbe = `
 `;
 
 test('all reviewed consumers resolve the intended fixed engine or callable adapter', () => {
-  for (const name of ['eslint', '@eslint/eslintrc', '@humanwhocodes/config-array', 'glob']) {
+  for (const name of ['eslint', '@eslint/eslintrc', '@humanwhocodes/config-array']) {
     const resolved = from(name)('minimatch');
     assert.equal(resolved, legacy, name);
     assert.equal(typeof resolved, 'function');
@@ -103,7 +103,7 @@ test('upstream fixed preprocessing has bounded amplification, even with optimiza
   assert.equal(legacy('src/a.py', '**/*.{js,ts}', { optimizationLevel: 2 }), false);
 });
 
-test('actual glob 7 async/sync matching retains dot, brace, extglob, ignore and nonull behavior', async t => {
+test('glob adapter backed by upstream 14 async/sync matching retains dot, brace, extglob, ignore and nonull behavior', async t => {
   const root = fixture(t);
   for (const name of ['src/a.ts', 'src/b.js', 'src/nested/c.ts', 'src/.hidden.ts', 'other/keep.txt']) write(root, name);
   const glob = require('glob');
